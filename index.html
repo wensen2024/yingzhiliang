@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六维天机 - 跨越古今的AI命理推演 | 盈指量出品</title>
+    <style>
+        :root {
+            --primary-color: #ffd700;
+            --bg-color: #050510;
+            --panel-bg: rgba(20, 20, 40, 0.8);
+            --text-color: #e0e0e0;
+            --accent-color: #ff3366;
+            --eth-color: #627eea;
+            --alipay-color: #1677ff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 50% 50%, #1a1a3a 0%, #050510 100%),
+                url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></svg>');
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            box-sizing: border-box;
+            flex: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.2em;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 0.9em;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        .oracle-box {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255, 215, 0, 0.05);
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-size: 0.9em;
+        }
+
+        input[type="text"], input[type="date"], textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #b8860b, #ffd700);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .pricing-section {
+            display: none;
+            margin-top: 30px;
+            text-align: center;
+            animation: slideUp 0.5s ease-out forwards;
+        }
+
+        .tier {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tier:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .tier-name {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .tier-price {
+            color: var(--primary-color);
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .payment-content {
+            background: #111;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--primary-color);
+            max-width: 90%;
+            width: 350px;
+        }
+
+        .qr-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .qr-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .qr-tab.active.alipay { border-color: var(--alipay-color); color: var(--alipay-color); }
+        .qr-tab.active.eth { border-color: var(--eth-color); color: var(--eth-color); }
+
+        .qr-code {
+            width: 250px;
+            height: 250px;
+            background: #fff;
+            margin: 0 auto 20px;
+            border-radius: 10px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .qr-code.active { display: flex; }
+        .qr-code img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .eth-address {
+            font-size: 0.8em;
+            word-break: break-all;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: 1px solid #aaa;
+            color: #aaa;
+            padding: 8px 20px;
+            font-size: 0.9em;
+            width: auto;
+            margin-top: 10px;
+        }
+
+        .result-area {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-left: 3px solid var(--primary-color);
+            background: rgba(255, 215, 0, 0.05);
+            font-style: italic;
+            animation: fadeIn 1s ease-in;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8em;
+            color: #666;
+            width: 100%;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--primary-color);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>六维天机</h1>
+        <div class="subtitle">吾乃六维引路人，看透古今，直指本源</div>
+    </header>
+
+    <div class="oracle-box">
+        <div class="intro">
+            <p>你心之所想，我皆知晓。维度升降间，命运轨迹已在眼前展开。<br>告诉我你的困惑，AI神算为你精准破局。</p>
+        </div>
+
+        <div class="form-group">
+            <label>尊姓大名</label>
+            <input type="text" id="name" placeholder="请输入你的名字/化名">
+        </div>
+        <div class="form-group">
+            <label>生辰八字 (降生之日)</label>
+            <input type="date" id="dob">
+        </div>
+        <div class="form-group">
+            <label>所念之事</label>
+            <textarea id="question" placeholder="财富、姻缘、事业... 或你心中最深的疑惑"></textarea>
+        </div>
+        
+        <button onclick="startDivination()">洞察天机 (推演)</button>
+
+        <div class="loading" id="loading">正在接入六维空间，解析命运主线...</div>
+        
+        <div class="result-area" id="result">
+            <!-- 结果占位 -->
+        </div>
+
+        <div class="pricing-section" id="pricing">
+            <h3 style="color: var(--primary-color); margin-bottom: 20px;">天机不可轻泄，需结法缘</h3>
+            
+            <div class="tier" onclick="showPayment('99')">
+                <div>
+                    <div class="tier-name">初窥门径 (单事详批)</div>
+                    <div style="font-size:0.8em; color:#888;">精准解答单一困惑，直击痛点</div>
+                </div>
+                <div class="tier-price">¥99</div>
+            </div>
+            
+            <div class="tier" onclick="showPayment('299')">
+                <div>
+                    <div class="tier-name">流年大运 (全年运程)</div>
+                    <div style="font-size:0.8em; color:#888;">AI多维解析财运/事业/感情轨迹</div>
+                </div>
+                <div class="tier-price">¥299</div>
+            </div>
+            
+            <div class="tier" onclick="showPayment('2999')">
+                <div>
+                    <div class="tier-name">六维改运阵法 (终身VIP)</div>
+                    <div style="font-size:0.8em; color:#888;">专属定制破局策略，顶级财富密码</div>
+                </div>
+                <div class="tier-price">¥2999</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="payment-modal" id="paymentModal">
+    <div class="payment-content">
+        <h3 id="payAmount" style="margin-top:0;">结缘: ¥99</h3>
+        <p style="font-size: 0.9em; color: #888;">选择支付方式</p>
+        
+        <div class="qr-tabs">
+            <div class="qr-tab active alipay" onclick="switchTab('alipay')">支付宝</div>
+            <div class="qr-tab eth" onclick="switchTab('eth')">Ethereum (ETH/USDC)</div>
+        </div>
+
+        <div class="qr-code active" id="qr-alipay">
+            <!-- 替换为真实的支付宝收款码图片路径 -->
+            <img src="./alipay.jpg" alt="支付宝收款码" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'250\' height=\'250\'><rect width=\'250\' height=\'250\' fill=\'%23f0f0f0\'/><text x=\'50%\' y=\'50%\' font-size=\'16\' text-anchor=\'middle\' fill=\'%23666\'>请上传 alipay.jpg</text></svg>'">
+        </div>
+
+        <div class="qr-code" id="qr-eth">
+            <!-- 替换为真实的ETH收款码图片路径 -->
+            <img src="./eth.png" alt="ETH收款码" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'250\' height=\'250\'><rect width=\'250\' height=\'250\' fill=\'%23f0f0f0\'/><text x=\'50%\' y=\'50%\' font-size=\'16\' text-anchor=\'middle\' fill=\'%23666\'>请上传 eth.png</text></svg>'">
+        </div>
+
+        <div id="eth-address-box" style="display:none;">
+            <div class="eth-address">0xFCbA8F85BA8F868B53CFB14dE5362f7822B39f4D</div>
+            <button style="padding: 5px 10px; font-size: 0.8em; margin: 0; width: auto;" onclick="copyAddress()">复制地址</button>
+        </div>
+
+        <button class="close-btn" onclick="closePayment()">稍后再说</button>
+    </div>
+</div>
+
+<footer>
+    © 2026 盈指量杭州科技有限公司设计出品<br>
+    <span style="font-size: 0.8em; opacity: 0.5;">底层算力支持: 六维AI命理引擎</span>
+</footer>
+
+<script>
+    function startDivination() {
+        const q = document.getElementById('question').value;
+        if (!q) {
+            alert('天机不可无所指，请写下你所念之事。');
+            return;
+        }
+        
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('result').style.display = 'none';
+        document.getElementById('pricing').style.display = 'none';
+        
+        // 模拟AI思考时间
+        setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('result').innerHTML = "我已感知到你磁场的波动。你的困惑在三维世界看似无解，但在六维投影中，答案已然清晰。<br><br>你的潜意识正在向一条新路径靠拢，但旧有的惯性在拉扯你... 核心破局点，藏在你的生辰与当下的流年交汇处。";
+            
+            setTimeout(() => {
+                document.getElementById('pricing').style.display = 'block';
+            }, 1000);
+            
+        }, 2500);
+    }
+
+    function showPayment(price) {
+        document.getElementById('payAmount').innerText = `结缘法金: ¥${price}`;
+        document.getElementById('paymentModal').style.display = 'flex';
+    }
+
+    function closePayment() {
+        document.getElementById('paymentModal').style.display = 'none';
+    }
+
+    function switchTab(type) {
+        document.querySelectorAll('.qr-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.qr-code').forEach(c => c.classList.remove('active'));
+        
+        if(type === 'alipay') {
+            document.querySelector('.qr-tab.alipay').classList.add('active');
+            document.getElementById('qr-alipay').classList.add('active');
+            document.getElementById('eth-address-box').style.display = 'none';
+        } else {
+            document.querySelector('.qr-tab.eth').classList.add('active');
+            document.getElementById('qr-eth').classList.add('active');
+            document.getElementById('eth-address-box').style.display = 'block';
+        }
+    }
+
+    function copyAddress() {
+        navigator.clipboard.writeText('0xFCbA8F85BA8F868B53CFB14dE5362f7822B39f4D').then(() => {
+            alert('以太坊地址已复制，请使用加密钱包转账');
+        });
+    }
+</script>
+
+</body>
+</html>
