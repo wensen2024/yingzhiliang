@@ -1,3 +1,10 @@
+<!-- DEEPALPHA_PRO_BANNER -->
+> 🚀 **[NEW] DeepAlpha Pro — Multi-Market 5-Factor AI Quant Decision Terminal is LIVE!**
+> - **Live Signal Radar (A-Shares · HK · US · Crypto · Gold)**: **[https://www.yingzhiliang.space](https://www.yingzhiliang.space)**
+> - **7-Day Trial Pass**: **¥69 CNY / $9.99 USD** (20 VIP instruments + 2xATR Stop / 3xATR Target + Dual-Engine AI Quant Copilot)
+> - **TrendMaster Pine Script v5 + Python 5-Factor Source Code**: **¥899 / $129** | **CCXT Funding-Rate Arbitrage Scanner**: **¥2499 / $349**
+> - **Instant Checkout**: On-Chain Auto-Verified **USDT / ETH / BTC**, **Alipay QR (`https://qr.alipay.com/fkx15008fycpw2wbhtyzn49`)**, **PayPal**, or WeChat **`121126652`**
+---
 # 六维天机 - AI算命理小程序
 
 由 **盈指量杭州科技有限公司** 设计出品的AI算命理网站小程序。主打跨越古今的顶级算命大师设定，直击用户内心，支持支付宝和ETH/USDC加密货币收款。
